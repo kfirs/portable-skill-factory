@@ -6,6 +6,33 @@ A portable [Cursor Agent Skill](https://docs.cursor.com) that bootstraps a
 for every project, you run one meta-skill and it scaffolds everything, adapted to
 the target repo's stack.
 
+## OKF capabilities
+
+The [`okf-capabilities` skill](skills/okf-capabilities/SKILL.md) helps coding agents
+get oriented in an application and pick up earlier decisions across chats. Both
+agents use the same versioned Open Knowledge Format (OKF) wiki in the project.
+A feature index leads to capability cards, which point to code, tests, and
+decision records.
+
+![Two agent conversations connected through a versioned OKF wiki](docs/okf-agent-flow.gif)
+
+### Install for Codex
+
+```bash
+git clone https://github.com/kfirs/portable-skill-factory.git
+cd portable-skill-factory
+mkdir -p ~/.agents/skills
+cp -R skills/okf-capabilities ~/.agents/skills/
+```
+
+Invoke `$okf-capabilities` in a Codex conversation. It reads the active project's
+`AGENTS.md` for local conventions. To start, link your wiki index from
+`AGENTS.md` and add one capability card using the
+[starter template](skills/okf-capabilities/templates/card.md). Describe the
+behavior, link the implementation and tests, and link a decision record when
+the rationale matters. If your project has its own templates or validation
+command, point to them in `AGENTS.md`.
+
 ## Why
 
 AI agents work best with **progressive disclosure**: a few curated high-level files
