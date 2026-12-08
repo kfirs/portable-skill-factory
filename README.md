@@ -26,12 +26,12 @@ cp -R skills/okf-capabilities ~/.agents/skills/
 ```
 
 Invoke `$okf-capabilities` in a Codex conversation. It reads the active project's
-`AGENTS.md` for local conventions. To start, link your wiki index from
-`AGENTS.md` and add one capability card using the
-[starter template](skills/okf-capabilities/templates/card.md). Describe the
-behavior, link the implementation and tests, and link a decision record when
-the rationale matters. If your project has its own templates or validation
-command, point to them in `AGENTS.md`.
+`AGENTS.md` for local conventions. Copy the [starter AGENTS.md](templates/AGENTS.md)
+into your project or add its guidance to an existing `AGENTS.md`. Set the path to
+your wiki index and add any project-specific templates or validation command.
+Start with one [capability card](skills/okf-capabilities/templates/card.md) that
+describes the behavior and links to the implementation, tests, and any decision
+record that explains the rationale.
 
 ## Why
 
@@ -45,13 +45,16 @@ This repo packages that pattern so it can be dropped into any project.
 ## What's in here
 
 ```
+AGENTS.md                     # instructions for contributors to this repository
 SKILL.md                      # the meta-skill: 7-step workflow to scaffold a repo
+skills/okf-capabilities/      # installable OKF skill and card template
 resources/
   generate_index.py           # config-driven, repo-agnostic index generator
   pre-commit                  # git hook: regenerate + stage indexes on commit
   install_hook.py             # installs the hook into .git/hooks (no config change)
   .repo-index.toml.example    # generator config starter
 templates/
+  AGENTS.md                   # starter OKF guidance for adopting projects
   README.md                   # index-of-indexes + decision tree (curated)
   ARCHITECTURE.md             # concept -> layer, data flow, invariants (curated)
   TECHNOLOGY.md               # stack, deps, commands (curated)

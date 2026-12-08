@@ -99,7 +99,7 @@ files are lean orientation, not inventory - don't restate what generated files l
 
 ### Step 5: Generate the per-repo skills
 
-For each template in `templates/skills/`, create
+For each `*.SKILL.md` template in `templates/skills/`, create
 `.cursor/skills/<name>/SKILL.md` in the target repo, replacing `{{PLACEHOLDERS}}`:
 
 | Template | Produces | Adapt by |
