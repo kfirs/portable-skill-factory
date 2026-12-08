@@ -44,10 +44,17 @@ This repo packages that pattern so it can be dropped into any project.
 
 ## What's in here
 
+Install [`$okf-capabilities`](skills/okf-capabilities/) once per Codex environment
+and use it across projects. The factory adapts the five files in
+[`templates/skills/`](templates/skills/) to each target repository.
+
 ```
 AGENTS.md                     # instructions for contributors to this repository
 SKILL.md                      # the meta-skill: 7-step workflow to scaffold a repo
-skills/okf-capabilities/      # installable OKF skill and card template
+skills/                       # shared installable skills
+  okf-capabilities/
+    SKILL.md                  # find, read, and maintain OKF capability cards
+    templates/card.md        # starter capability card
 resources/
   generate_index.py           # config-driven, repo-agnostic index generator
   pre-commit                  # git hook: regenerate + stage indexes on commit
@@ -59,7 +66,7 @@ templates/
   ARCHITECTURE.md             # concept -> layer, data flow, invariants (curated)
   TECHNOLOGY.md               # stack, deps, commands (curated)
   NAVIGATION.md               # task/concept -> files (curated)
-  skills/
+  skills/                    # templates for generated project skills
     repository-index.SKILL.md              # how an agent reads the indexes
     repository-index-maintenance.SKILL.md  # keep curated layers true
     design-authoring.SKILL.md              # write design/impact docs
