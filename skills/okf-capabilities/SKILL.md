@@ -2,9 +2,9 @@
 name: okf-capabilities
 description: >-
   Find, read, create, and maintain Open Knowledge Format (OKF) capability cards
-  for any project. Use when investigating feature behavior, APIs, data stores,
-  permissions, or invariants, when implementing changes that affect a project's
-  capability cards, or when recording a durable project decision.
+  across repositories. Use for questions, implementation, and PR review about
+  a project's behavior, APIs, data, permissions, or invariants, and to record
+  durable decisions. Skip tasks unrelated to the project knowledge base.
 ---
 
 # OKF capability cards
@@ -19,9 +19,9 @@ active checkout for the task. If several checkouts could match and the target
 remains unclear, ask which one to use.
 
 Read the selected project's root `AGENTS.md` and any applicable directory
-instructions. Follow its OKF guidance for routing questions, locating the
-bundle, choosing templates, and applying the project's schema, link
-conventions, and validation commands. If the instructions point to more
+instructions. Follow local routing, bundle locations, templates, schema, link
+conventions, and validation commands. A project-specific entry point may
+customize this workflow; do not copy rules from another project. If the instructions point to more
 guidance, read the linked files. When the project supplies no OKF guidance,
 check its documentation and validation scripts, then search for a capabilities
 index or Markdown cards with `type: Capability`.
@@ -39,18 +39,28 @@ investigation. Initialize a bundle only when the task calls for one.
    **Open these files** section as a starting point, then verify material claims
    against the target revision's implementation, tests, or configuration, even
    for stable cards. Expand the search when references are insufficient.
-3. Use current source for code behavior. For a specific deployment or record,
-   verify live state when available and identify anything you could not verify.
+3. Use current source for code behavior. A pinned link is provenance, not proof
+   of current behavior. If a card disagrees with current code, say so. For a
+   specific deployment or record, verify live state only when authorized and
+   identify anything you could not verify.
 
 ## When to update the wiki
 
-Before finishing an implementation task in a project with an existing bundle,
-update the affected card if the change makes it inaccurate or leaves out a
-durable change in behavior. Check APIs, data contracts, user workflows,
-permissions, and invariants. Add a card for a distinct new capability worth
-documenting under the project's conventions. Keep the wiki edit with the
-implementation change when possible. For read-only work, report stale cards
-you find. If a required update is blocked, say what remains and why.
+- **Read or review only:** Report stale or missing cards without editing.
+- **Implementation:** Inspect the complete diff for changes to APIs, data
+  contracts, user workflows, permissions, or invariants, including new files not
+  yet linked by any card. Update the affected card in the same change. Add a
+  card only for a distinct capability. For a behavior-preserving refactor with
+  valid references, leave the wiki alone and say why.
+- **New or hypothetical behavior:** Distinguish the proposal from the current
+  implementation. Do not record it as accepted, deployed, or verified before
+  the relevant event.
+
+Use any project-provided changed-file check as a prompt for review, not proof of
+coverage: it may miss unlinked files or semantic changes. In a relevant PR
+summary, give a short receipt, such as `Wiki: <cards updated>; <checks and results>`
+or `Wiki: no change; <specific reason>`. Use the project's format if it has one,
+and say when a check was not run or a required update is blocked.
 
 ## Update or create a card
 
