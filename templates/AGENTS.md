@@ -1,13 +1,21 @@
 # Project knowledge
 
-Use the shared `$okf-capabilities` skill when available. Start feature questions
-at `agents-output/capabilities/index.md`. Open the matching capability card and
-check the implementation or tests it names. Follow linked decision records when
-you need to understand why a choice was made.
+Use `$okf-capabilities` for project behavior questions, implementation, and PR
+review. If your client does not load skills, follow this section directly.
+Start at the project's capability index (for example,
+`agents-output/capabilities/index.md`); set this path to the actual location
+when adopting the template. Open the closest card and verify it against the
+current code or tests. Follow a linked decision for historical rationale.
+Distinguish current code from a deployment or record you have not checked.
 
-Update the affected card when an implementation change makes it inaccurate or
-leaves a durable behavior change undocumented. Record agreed decisions that
-future work will need, including the rationale and links to evidence. Keep those
-records in the repo and link them from the relevant cards.
+For implementation, inspect the whole diff, including new files not already
+linked from the wiki. In the same PR, update the affected card when behavior
+changes; use local templates and refresh evidence and routing as needed.
+Record accepted durable decisions and link them to affected cards. Do not
+rewrite cards for a behavior-preserving refactor with valid references.
+For read-only work, report stale cards without editing.
 
-Use the project's templates and run its wiki validator when available.
+Run the project's wiki validator if available. A changed-file check is advisory,
+not proof that all behavior changes are documented. In the PR summary, list
+the changed cards and actual validation results, or give a specific no-change
+reason. Report any check you could not run.

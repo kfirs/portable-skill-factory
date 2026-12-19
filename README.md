@@ -16,7 +16,13 @@ decision records.
 
 ![Two agent conversations connected through a versioned OKF wiki](docs/okf-agent-flow.gif)
 
-### Install for Codex
+### Install once for all projects in a client
+
+Clone this repository and copy the entire `skills/okf-capabilities` folder
+(including `templates/`) to your client's user-level skills directory.
+For Codex, that is `~/.agents/skills/okf-capabilities`.
+
+**macOS/Linux (Codex):**
 
 ```bash
 git clone https://github.com/kfirs/portable-skill-factory.git
@@ -25,13 +31,32 @@ mkdir -p ~/.agents/skills
 cp -R skills/okf-capabilities ~/.agents/skills/
 ```
 
-Invoke `$okf-capabilities` in a Codex conversation. It reads the active project's
-`AGENTS.md` for local conventions. Copy the [starter AGENTS.md](templates/AGENTS.md)
-into your project or add its guidance to an existing `AGENTS.md`. Set the path to
-your wiki index and add any project-specific templates or validation command.
-Start with one [capability card](skills/okf-capabilities/templates/card.md) that
-describes the behavior and links to the implementation, tests, and any decision
-record that explains the rationale.
+**Windows PowerShell (Codex):**
+
+```powershell
+git clone https://github.com/kfirs/portable-skill-factory.git
+Set-Location portable-skill-factory
+New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
+Copy-Item -Recurse -Force "./skills/okf-capabilities" "$HOME/.agents/skills/"
+```
+
+For Cursor, use its user-level `~/.cursor/skills/` instead. Each separate machine
+or cloud environment needs its own install. If Codex lists both a project copy
+and the user-level copy, they are separate skills; pick the project copy when
+you want its project-specific entry point.
+
+Run `$okf-capabilities` with the intended project open. It follows that
+project's own wiki and validation rules, and does not create a wiki unless the
+task calls for it. To onboard a repository, adapt the [starter AGENTS.md](templates/AGENTS.md)
+with its actual index and validator. Clients that cannot load installed skills
+can still follow those checked-in instructions. For one-repo distribution, put
+the entire skill folder under that repository's skill directory instead.
+
+The shared workflow asks agents to verify current code, update affected cards in
+the same PR (including behavior introduced by new files), avoid churn when no
+rule changed, and record the result in the PR summary. Start with the
+[capability card template](skills/okf-capabilities/templates/card.md) if the
+project is adopting OKF for the first time.
 
 ## Why
 
