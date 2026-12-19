@@ -18,8 +18,9 @@ Use the repository, revision, or bundle the user identifies. Otherwise, use the
 active checkout for the task. If several checkouts could match and the target
 remains unclear, ask which one to use.
 
-Read the selected project's root `AGENTS.md` and any applicable directory
-instructions. Follow local routing, bundle locations, templates, schema, link
+Read the selected project's root `AGENTS.md` and `CLAUDE.md` when present, and
+any applicable directory instructions. Follow local routing, bundle locations,
+templates, schema, link
 conventions, and validation commands. A project-specific entry point may
 customize this workflow; do not copy rules from another project. If the instructions point to more
 guidance, read the linked files. When the project supplies no OKF guidance,

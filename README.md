@@ -40,12 +40,14 @@ New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
 Copy-Item -Recurse -Force "./skills/okf-capabilities" "$HOME/.agents/skills/"
 ```
 
-For Cursor, use its user-level `~/.cursor/skills/` instead. Each separate machine
-or cloud environment needs its own install. If Codex lists both a project copy
+For Cursor, use its user-level `~/.cursor/skills/` instead. For Claude Code, use
+`~/.claude/skills/` and invoke `/okf-capabilities` (see below). Each separate
+machine or cloud environment needs its own install. If Codex lists both a project copy
 and the user-level copy, they are separate skills; pick the project copy when
 you want its project-specific entry point.
 
-Run `$okf-capabilities` with the intended project open. It follows that
+Run `$okf-capabilities` in Codex, or `/okf-capabilities` in Claude Code, with
+the intended project open. It follows that
 project's own wiki and validation rules, and does not create a wiki unless the
 task calls for it. To onboard a repository, adapt the [starter AGENTS.md](templates/AGENTS.md)
 with its actual index and validator. Clients that cannot load installed skills
@@ -57,6 +59,39 @@ the same PR (including behavior introduced by new files), avoid churn when no
 rule changed, and record the result in the PR summary. Start with the
 [capability card template](skills/okf-capabilities/templates/card.md) if the
 project is adopting OKF for the first time.
+
+### Claude Code
+
+Use the same skill folder; there is no separate Claude-specific copy to maintain.
+After cloning this repo, run from the clone:
+
+**macOS/Linux:**
+
+```bash
+mkdir -p ~/.claude/skills
+cp -R skills/okf-capabilities ~/.claude/skills/
+```
+
+**Windows PowerShell:**
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.claude/skills" | Out-Null
+Copy-Item -Recurse -Force "./skills/okf-capabilities" "$HOME/.claude/skills/"
+```
+
+Start Claude Code in the project you want to work on and enter
+`/okf-capabilities`. Try: `/okf-capabilities Find the relevant wiki card and
+verify it against the current code.` For a repo-wide install, commit the full
+skill folder under `.claude/skills/okf-capabilities/` instead. The personal
+folder covers projects on that machine, not Claude Code cloud sessions.
+See [Claude Code's skill locations](https://code.claude.com/docs/en/skills#where-skills-live).
+
+Keep project conventions in one place. If your Claude Code setup does not
+automatically load the repo's `AGENTS.md` and you want that guidance even
+before invoking the skill, add a single line, `@AGENTS.md`, to the
+**root** `CLAUDE.md` (append to any existing instructions; don't replace them).
+Use `/memory` to confirm what loaded. See
+[Claude Code's project instructions](https://code.claude.com/docs/en/memory#agentsmd).
 
 ## Why
 
