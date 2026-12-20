@@ -237,3 +237,10 @@ extra_text_suffixes = []
 ## License
 
 MIT. See `LICENSE`.
+
+## Agent attribution in pull requests
+
+To adopt agent attribution, keep the **Pull request attribution** section in
+[the starter `AGENTS.md`](templates/AGENTS.md) and copy the
+[PR template](templates/pull_request_template.md) to
+`.github/pull_request_template.md` in your project's default branch.

@@ -19,3 +19,12 @@ Run the project's wiki validator if available. A changed-file check is advisory,
 not proof that all behavior changes are documented. In the PR summary, list
 the changed cards and actual validation results, or give a specific no-change
 reason. Report any check you could not run.
+
+# Pull request attribution
+
+When you open a pull request as an agent, put `Created by: <agent name>` on
+the first line of its description. Use your configured project name if you
+have one. Otherwise use your client name (for example, `Codex`) and append the
+task name if it is available and safe to share. Replace the template placeholder
+even when opening a PR via CLI or API. Leave the title for the change itself.
+This is attribution, not proof of identity or authorization.
