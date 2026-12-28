@@ -93,6 +93,49 @@ before invoking the skill, add a single line, `@AGENTS.md`, to the
 Use `/memory` to confirm what loaded. See
 [Claude Code's project instructions](https://code.claude.com/docs/en/memory#agentsmd).
 
+## Performance journey validation
+
+The [`performance-journey-validation` skill](skills/performance-journey-validation/SKILL.md)
+helps agents plan, measure and review performance changes against whole user or
+service workflows. It requires matched baselines, realistic workload and cache
+states, explicit regression tolerances, correctness checks and evidence-backed
+decisions. A faster query or smaller payload is not enough if the overall
+experience regresses.
+
+Install it once per client by copying the entire
+`skills/performance-journey-validation/` folder (including `references/`) into
+the same user-level skills directory described above for OKF:
+
+| Client | User-level destination |
+|---|---|
+| Codex | `~/.agents/skills/performance-journey-validation/` |
+| Cursor | `~/.cursor/skills/performance-journey-validation/` |
+| Claude Code | `~/.claude/skills/performance-journey-validation/` |
+
+From a clone of this repository, for example with Codex:
+
+```bash
+mkdir -p ~/.agents/skills
+cp -R skills/performance-journey-validation ~/.agents/skills/
+```
+
+PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/.agents/skills" | Out-Null
+Copy-Item -Recurse -Force "./skills/performance-journey-validation" "$HOME/.agents/skills/"
+```
+
+For Cursor or Claude Code, substitute their destination from the table.
+Invoke `$performance-journey-validation` in Codex or
+`/performance-journey-validation` in Claude Code (or ask Cursor to use the
+skill). For example: "Review this database optimization against the complete
+user journey and report any regressions before I approve it." Each separate
+machine or cloud environment needs its own install. The skill is independent
+of the repository index and OKF, but uses project-specific evidence and
+knowledge conventions when present. See the [benchmark receipt](skills/performance-journey-validation/references/benchmark-receipt.md)
+and [behavior evaluation cases](tests/performance-journey-validation-eval.md).
+
 ## Why
 
 AI agents work best with **progressive disclosure**: a few curated high-level files
@@ -115,6 +158,9 @@ skills/                       # shared installable skills
   okf-capabilities/
     SKILL.md                  # find, read, and maintain OKF capability cards
     templates/card.md        # starter capability card
+  performance-journey-validation/
+    SKILL.md                  # validate complete performance journeys
+    references/benchmark-receipt.md
 resources/
   generate_index.py           # config-driven, repo-agnostic index generator
   pre-commit                  # git hook: regenerate + stage indexes on commit
