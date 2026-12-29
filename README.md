@@ -6,6 +6,66 @@ A portable [Cursor Agent Skill](https://docs.cursor.com) that bootstraps a
 for every project, you run one meta-skill and it scaffolds everything, adapted to
 the target repo's stack.
 
+## Project bootstrap
+
+Use [`project-bootstrap`](skills/project-bootstrap/SKILL.md) when starting a new
+project, reconciling an existing project, or setting up an already configured
+repository in a new cloud workspace. It selects relevant shared skills, reuses
+existing OKF/agent instructions and index conventions, and checks client
+discovery. It delegates index scaffolding to the existing factory rather than
+installing every skill or generating boilerplate.
+
+**Install once per client and environment:** From an authorized clone of this
+repository, check its exact revision (`git rev-parse HEAD`) and copy the complete
+`skills/project-bootstrap` folder, including its scripts and references, to
+one of these locations. First check whether the package or an equivalent
+frontmatter name already exists; preserve it and review differences rather
+than blindly replace or duplicate it.
+
+| Client | User-wide location | Project-only fallback |
+| --- | --- | --- |
+| Codex | `~/.agents/skills/project-bootstrap/` | `<project>/.agents/skills/project-bootstrap/` |
+| Cursor | `~/.cursor/skills/project-bootstrap/` | `<project>/.cursor/skills/project-bootstrap/` |
+| Claude Code | `~/.claude/skills/project-bootstrap/` | `<project>/.claude/skills/project-bootstrap/` |
+
+For example, with Codex on macOS/Linux, from the skill collection clone and
+only if the destination doesn't exist:
+
+```bash
+mkdir -p ~/.agents/skills
+test ! -e ~/.agents/skills/project-bootstrap && test ! -L ~/.agents/skills/project-bootstrap &&
+  cp -R skills/project-bootstrap ~/.agents/skills/project-bootstrap
+```
+
+Windows PowerShell (Codex), same no-replacement rule:
+
+```powershell
+$dest = Join-Path $HOME '.agents/skills/project-bootstrap'
+if (-not (Test-Path -LiteralPath $dest) -and -not (Get-Item -LiteralPath $dest -Force -ErrorAction SilentlyContinue)) {
+  New-Item -ItemType Directory -Force (Split-Path $dest) | Out-Null
+  Copy-Item -Recurse 'skills/project-bootstrap' $dest
+}
+```
+
+Substitute the appropriate client path, or the explicit project-only path.
+Do not add the same shared skill globally and to a repository without a reason.
+A separate cloud workspace does not inherit your laptop's home skills; install
+in that environment or use a reviewed checked-in project copy. Verify actual
+discovery: Codex `$project-bootstrap`, Cursor ask the agent to use the skill,
+Claude Code `/project-bootstrap` with the intended project open.
+
+**Copy-paste starter prompt:**
+
+> Use project-bootstrap in this repository. Inspect and preserve existing instructions and skills, select only what this project needs, and validate the setup. Report exact changes, reused items, skipped items and any unverified client/environment.
+
+For read-only review, replace “validate the setup” with “report a plan only;
+do not change files.” The optional read-only inventory helper and
+[receipt template](skills/project-bootstrap/references/bootstrap-receipt.md)
+support the same workflow. Existing [AGENTS.md starter](templates/AGENTS.md)
+and [OKF card template](skills/okf-capabilities/templates/card.md) are the
+source templates; the bootstrap skill adapts, not replaces, them. Actual skill
+invocation and project validators remain distinct from path inspection.
+
 ## OKF capabilities
 
 The [`okf-capabilities` skill](skills/okf-capabilities/SKILL.md) helps coding agents
@@ -155,6 +215,7 @@ and use it across projects. The factory adapts the five files in
 AGENTS.md                     # instructions for contributors to this repository
 SKILL.md                      # the meta-skill: 7-step workflow to scaffold a repo
 skills/                       # shared installable skills
+  project-bootstrap/          # scoped onboarding, selection and verification
   okf-capabilities/
     SKILL.md                  # find, read, and maintain OKF capability cards
     templates/card.md        # starter capability card
